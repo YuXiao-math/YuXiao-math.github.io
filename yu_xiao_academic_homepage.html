@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Academic homepage of Yu Xiao, Ph.D. Student at the School of Mathematics and Statistics, Wuhan University." />
+  <title>Yu Xiao — Wuhan University</title>
+  <style>
+    /* =========================================================================
+       1. 设计变量：经典数学系学术极简配色与字体系统（零外部 CDN 依赖）
+       ========================================================================= */
+    :root {
+      --bg-paper: #fcfcfa;        /* 纸白底色 */
+      --bg-bibtex: #f5f5f0;       /* BibTeX 与摘要浅纸底色 */
+      --ink-primary: #1d1d1b;     /* 主正文深墨色 */
+      --ink-secondary: #575652;   /* 次要说明与元数据深灰 */
+      --link-oxford: #1a4e8a;     /* 牛津蓝学术链接 */
+      --border-rule: #e4e3dc;     /* 1px 极细水平分隔线 */
+      --hover-tint: rgba(26, 78, 138, 0.06);
+
+      --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif SC", "Songti SC", serif;
+      --font-mono: "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --max-width: 760px;
+    }
+
+    /* =========================================================================
+       2. 基础重置与排版规范
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--link-oxford);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1px dotted var(--link-oxford);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================================
+       3. 顶部导航与纯文字 EN / 中文 切换
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(252, 252, 250, 0.96);
+      border-bottom: 1px solid var(--border-rule);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .lang-btn {
+      color: var(--ink-secondary);
+      padding: 2px 1px;
+      transition: color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--link-oxford);
+    }
+
+    .lang-btn.active {
+      color: var(--ink-primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      cursor: default;
+    }
+
+    .lang-slash {
+      color: var(--border-rule);
+      user-select: none;
+    }
+
+    /* =========================================================================
+       4. 主体容器与章节规范
+       ========================================================================= */
+    .page-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    section {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-rule);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.24rem;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin: 22px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .middot {
+      color: #a8a69e;
+      margin: 0 7px;
+      user-select: none;
+    }
+
+    /* =========================================================================
+       5. 头部学术名片
+       ========================================================================= */
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 30px;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-subtitle {
+      font-size: 1rem;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .profile-location {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .profile-meta-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      row-gap: 6px;
+      font-size: 0.93rem;
+    }
+
+    .email-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .email-link {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    /* 可选个人肖像样式（取消 HTML 中对应注释即可启用） */
+    .profile-avatar {
+      width: 108px;
+      height: 128px;
+      object-fit: cover;
+      border: 1px solid var(--border-rule);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* =========================================================================
+       6. 极简 14x14px SVG 复制按钮与静默提示
+       ========================================================================= */
+    .icon-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 3px;
+      color: var(--ink-secondary);
+      line-height: 1;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-copy-btn:hover {
+      color: var(--link-oxford);
+      background-color: var(--hover-tint);
+    }
+
+    .icon-copy-btn.copied {
+      color: #2b593f;
+    }
+
+    .icon-copy-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .copy-status {
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      color: #2b593f;
+      opacity: 0;
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: opacity 0.22s ease, max-width 0.22s ease, margin-left 0.22s ease;
+    }
+
+    .copy-status.visible {
+      opacity: 1;
+      max-width: 72px;
+      margin-left: 3px;
+    }
+
+    /* =========================================================================
+       7. 研究方向列表
+       ========================================================================= */
+    .interest-list {
+      list-style: disc;
+      padding-left: 20px;
+    }
+
+    .interest-list li {
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    .interest-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =========================================================================
+       8. 教育背景双栏时间轴（左侧等宽数字年份，移动端自动堆叠）
+       ========================================================================= */
+    .edu-list {
+      list-style: none;
+    }
+
+    .edu-item {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-period {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .edu-institution {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    /* =========================================================================
+       9. 论文与预印本（无方括号链接、90° 旋转小箭头、折叠 Abstract 与 BibTeX）
+       ========================================================================= */
+    .rg-note {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    .pub-list {
+      list-style: none;
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 6px;
+      align-items: baseline;
+      margin-bottom: 22px;
+    }
+
+    .pub-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pub-index {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    .pub-content {
+      min-width: 0;
+    }
+
+    .pub-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--ink-primary);
+      margin-bottom: 3px;
+    }
+
+    .pub-authors {
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .pub-venue {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .pub-venue em {
+      font-style: italic;
+      color: var(--ink-primary);
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+
+    .pub-action-link,
+    .pub-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--link-oxford);
+      padding: 1px 0;
+      transition: color 0.15s ease;
+    }
+
+    .pub-action-link:hover,
+    .pub-toggle-btn:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .pub-toggle-btn[aria-expanded="true"] {
+      color: var(--ink-primary);
+    }
+
+    .chevron-icon {
+      width: 10px;
+      height: 10px;
+      color: currentColor;
+      opacity: 0.72;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    /* 展开时小箭头顺时针平滑旋转 90 度 */
+    .pub-toggle-btn[aria-expanded="true"] .chevron-icon {
+      transform: rotate(90deg);
+      opacity: 1;
+    }
+
+    /* 平滑折叠面板 */
+    .drawer-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.2s ease, opacity 0.2s ease, margin-top 0.2s ease;
+      margin-top: 0;
+    }
+
+    .drawer-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .drawer-inner {
+      overflow: hidden;
+    }
+
+    .abstract-box {
+      padding: 10px 16px;
+      border-left: 2px solid var(--link-oxford);
+      background-color: var(--bg-bibtex);
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: var(--ink-primary);
+    }
+
+    .bibtex-box {
+      position: relative;
+      padding: 14px 44px 14px 16px;
+      background-color: var(--bg-bibtex);
+      border: 1px solid var(--border-rule);
+    }
+
+    .bibtex-copy-wrap {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .bibtex-pre {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    /* =========================================================================
+       10. 页脚
+       ========================================================================= */
+    .site-footer {
+      margin-top: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================================================
+       11. 移动端响应式适配
+       ========================================================================= */
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 16px;
+      }
+
+      .page-wrapper {
+        padding: 32px 16px 48px;
+      }
+
+      h1 {
+        font-size: 1.85rem;
+      }
+
+      .profile-header {
+        flex-direction: column-reverse;
+        gap: 18px;
+      }
+
+      .edu-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .pub-item {
+        grid-template-columns: 20px 1fr;
+      }
+    }
+
+    /* =========================================================================
+       12. 打印样式（@media print，输出整洁的学术简历质感）
+       ========================================================================= */
+    @media print {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+
+      .topbar,
+      .icon-copy-btn,
+      .copy-status,
+      .pub-actions,
+      .drawer-collapse {
+        display: none !important;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      section {
+        padding: 14pt 0;
+      }
+
+      .pub-item,
+      .edu-item {
+        break-inside: avoid;
+      }
+
+      a {
+        color: #000000;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       顶部导航栏与右上角极简 EN / 中文 语言切换
+       ======================================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#research" data-i18n="navResearch">Research</a>
+        <a href="#publications" data-i18n="navPublications">Publications</a>
+        <a href="#education" data-i18n="navEducation">Education</a>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" id="btnEn" class="lang-btn active" aria-pressed="true">EN</button>
+        <span class="lang-slash" aria-hidden="true">/</span>
+        <button type="button" id="btnZh" class="lang-btn" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+
+    <!-- =====================================================================
+         头部个人学术信息
+         ===================================================================== -->
+    <header class="profile-header">
+      <div class="profile-info">
+        <!--
+          说明：当前中英文模式均显示 "Yu Xiao"。
+          如需在中文模式下显示你的中文姓名，请前往下方 <script> 中的 I18N.zh.name 修改。
+        -->
+        <h1 data-i18n="name">Yu Xiao</h1>
+
+        <div class="profile-subtitle" data-i18n="subtitle">
+          Ph.D. Student &middot; School of Mathematics and Statistics, Wuhan University
+        </div>
+        <div class="profile-location" data-i18n="location">Wuhan, China</div>
+
+        <div class="profile-meta-links">
+          <span class="email-group">
+            <a href="mailto:xiaoyu_math@whu.edu.cn" class="email-link" id="emailLink">xiaoyu_math@whu.edu.cn</a>
+            <button
+              type="button"
+              class="icon-copy-btn"
+              id="copyEmailBtn"
+              data-copy="xiaoyu_math@whu.edu.cn"
+              aria-label="Copy email address"
+              title="Copy email"
+            >
+              <svg class="copy-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-status" aria-live="polite"></span>
+            </button>
+          </span>
+
+          <span class="middot" aria-hidden="true">&middot;</span>
+          <a href="https://www.researchgate.net/profile/Yu-Xiao-150" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+          <span class="middot" aria-hidden="true">&middot;</span>
+          <a href="https://arxiv.org/search/advanced?advanced=&amp;terms-0-operator=AND&amp;terms-0-term=%22Xiao%2C+Yu%22&amp;terms-0-field=author&amp;classification-mathematics=y&amp;classification-include_cross_list=include&amp;date-filter_by=all_dates&amp;date-date_type=submitted_date&amp;abstracts=show&amp;size=50&amp;order=-announced_date_first" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <span class="middot" aria-hidden="true">&middot;</span>
+          <a href="https://orcid.org/0009-0007-1792-2326" target="_blank" rel="noopener noreferrer">ORCID</a>
+
+          <!--
+            可选学术链接（准备好链接或简历 PDF 后，取消对应注释即可显示）：
+
+            <span class="middot" aria-hidden="true">&middot;</span>
+            <a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+
+            <span class="middot" aria-hidden="true">&middot;</span>
+            <a href="cv.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+          -->
+        </div>
+      </div>
+
+      <!--
+        可选个人肖像照片：
+        将你的个人照片命名为 avatar.jpg 并放在与本 index.html 同一目录下，
+        随后取消下方 <img> 标签的注释即可在头部右侧展示：
+
+        <img src="avatar.jpg" alt="Yu Xiao" class="profile-avatar" />
+      -->
+    </header>
+
+    <!-- =====================================================================
+         1. 个人简介 (About / 个人简介)
+         ===================================================================== -->
+    <section id="about">
+      <h2 data-i18n="aboutHeading">About</h2>
+      <p data-i18n="aboutText">
+        I am a PhD student in the School of Mathematics and Statistics, Wuhan University. My research focuses on the control theory of infinite-dimensional systems, particularly the stabilization and controllability of partial differential equations.
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         2. 研究方向 (Research Interests / 研究方向)
+         ===================================================================== -->
+    <section id="research">
+      <h2 data-i18n="researchHeading">Research Interests</h2>
+      <ul class="interest-list" id="interestList"></ul>
+    </section>
+
+    <!-- =====================================================================
+         3. 论文与预印本 (Publications & Preprints / 学术论文)
+         ===================================================================== -->
+    <section id="publications">
+      <h2 data-i18n="pubHeading">Publications &amp; Preprints</h2>
+      <p class="rg-note" id="rgNote"></p>
+
+      <h3 data-i18n="journalHeading">Journal Articles</h3>
+      <ol class="pub-list" id="journalList"></ol>
+
+      <h3 data-i18n="preprintHeading">Preprints</h3>
+      <ol class="pub-list" id="preprintList"></ol>
+    </section>
+
+    <!-- =====================================================================
+         4. 教育背景 (Education / 教育背景)
+         ===================================================================== -->
+    <section id="education">
+      <h2 data-i18n="eduHeading">Education</h2>
+      <ul class="edu-list" id="educationList"></ul>
+    </section>
+
+    <!-- =====================================================================
+         5. 可选扩展板块：学术报告 (Talks) 与 助教经历 (Teaching)
+         日后如需展示，取消下方对应 <section> 的注释并填入真实记录即可。
+         ===================================================================== -->
+    <!--
+    <section id="talks">
+      <h2>Talks</h2>
+      <ul class="edu-list">
+        <li class="edu-item">
+          <span class="edu-period">2026.07</span>
+          <div>
+            <div class="edu-degree">Title of Your Conference or Seminar Talk</div>
+            <div class="edu-institution">Conference / Seminar Name, City</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <ul class="edu-list">
+        <li class="edu-item">
+          <span class="edu-period">Fall 2025</span>
+          <div>
+            <div class="edu-degree">Course Title (Teaching Assistant)</div>
+            <div class="edu-institution">School of Mathematics and Statistics, Wuhan University</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    -->
+
+    <!-- =====================================================================
+         6. 极简页脚
+         ===================================================================== -->
+    <footer class="site-footer">
+      <span>&copy; 2026 Yu Xiao &middot; School of Mathematics and Statistics, Wuhan University</span>
+      <span data-i18n="lastUpdated">Last updated: December 2026</span>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       一、双语文本配置区
+       ========================================================================= */
+    const I18N = {
+      en: {
+        pageTitle: "Yu Xiao — Wuhan University",
+        navAbout: "About",
+        navResearch: "Research",
+        navEducation: "Education",
+        navPublications: "Publications",
+        name: "Yu Xiao",
+        subtitle: "Ph.D. Student · School of Mathematics and Statistics, Wuhan University",
+        location: "Wuhan, China",
+        copyEmailTitle: "Copy email",
+        copyBibTitle: "Copy BibTeX",
+        copiedText: "Copied",
+        aboutHeading: "About",
+        aboutText: "I am a PhD student in the School of Mathematics and Statistics, Wuhan University. My research focuses on the control theory of infinite-dimensional systems, particularly the stabilization and controllability of partial differential equations.",
+        researchHeading: "Research Interests",
+        interests: [
+          "Control theory of infinite-dimensional systems",
+          "Stabilization and controllability of parabolic partial differential equations",
+          "Quantitative rapid stabilization and feedback control design",
+          "Nonlinear partial differential equations"
+        ],
+        eduHeading: "Education",
+        pubHeading: "Publications & Preprints",
+        rgNoteHtml: 'Full publication records are also available on <a href="https://www.researchgate.net/profile/Yu-Xiao-150" target="_blank" rel="noopener noreferrer">ResearchGate</a> and <a href="https://arxiv.org/search/advanced?advanced=&amp;terms-0-operator=AND&amp;terms-0-term=%22Xiao%2C+Yu%22&amp;terms-0-field=author&amp;classification-mathematics=y&amp;classification-include_cross_list=include&amp;date-filter_by=all_dates&amp;date-date_type=submitted_date&amp;abstracts=show&amp;size=50&amp;order=-announced_date_first" target="_blank" rel="noopener noreferrer">arXiv</a>.',
+        journalHeading: "Journal Articles",
+        preprintHeading: "Preprints",
+        abstractLabel: "Abstract",
+        bibtexLabel: "BibTeX",
+        lastUpdated: "Last updated: December 2026"
+      },
+      zh: {
+        pageTitle: "Yu Xiao — 武汉大学数学与统计学院",
+        navAbout: "关于",
+        navResearch: "研究方向",
+        navEducation: "教育背景",
+        navPublications: "学术论文",
+        // 如需在中文模式下展示中文姓名，可将下方 "Yu Xiao" 改为 "你的中文名 (Yu Xiao)"
+        name: "Yu Xiao",
+        subtitle: "博士研究生 · 武汉大学数学与统计学院",
+        location: "中国 · 武汉",
+        copyEmailTitle: "复制邮箱",
+        copyBibTitle: "复制 BibTeX",
+        copiedText: "已复制",
+        aboutHeading: "关于",
+        aboutText: "我目前是武汉大学数学与统计学院在读博士生，研究方向聚焦于无穷维系统的控制理论，特别是偏微分方程的镇定性与能控性。",
+        researchHeading: "研究方向",
+        interests: [
+          "无穷维系统控制理论",
+          "抛物型偏微分方程的镇定性与能控性",
+          "定量快速镇定与反馈控制设计",
+          "非线性偏微分方程控制"
+        ],
+        eduHeading: "教育背景",
+        pubHeading: "学术论文",
+        rgNoteHtml: '完整论文记录亦可访问 <a href="https://www.researchgate.net/profile/Yu-Xiao-150" target="_blank" rel="noopener noreferrer">ResearchGate</a> 与 <a href="https://arxiv.org/search/advanced?advanced=&amp;terms-0-operator=AND&amp;terms-0-term=%22Xiao%2C+Yu%22&amp;terms-0-field=author&amp;classification-mathematics=y&amp;classification-include_cross_list=include&amp;date-filter_by=all_dates&amp;date-date_type=submitted_date&amp;abstracts=show&amp;size=50&amp;order=-announced_date_first" target="_blank" rel="noopener noreferrer">arXiv</a>。',
+        journalHeading: "期刊论文",
+        preprintHeading: "预印本",
+        abstractLabel: "Abstract",
+        bibtexLabel: "BibTeX",
+        lastUpdated: "最后更新：2026 年 12 月"
+      }
+    };
+
+    /* =========================================================================
+       二、教育背景数据区
+       ========================================================================= */
+    const EDUCATION = [
+      {
+        period: { en: "2025 – Present", zh: "2025 – 至今" },
+        degree: {
+          en: "Ph.D. Student in Operations Research and Control Theory",
+          zh: "运筹学与控制论，博士研究生"
+        },
+        institution: {
+          en: "School of Mathematics and Statistics, Wuhan University",
+          zh: "武汉大学数学与统计学院"
+        }
+      },
+      {
+        period: { en: "2021 – 2025", zh: "2021 – 2025" },
+        degree: {
+          en: "B.S. in Mathematics and Applied Mathematics",
+          zh: "数学与应用数学，理学学士"
+        },
+        institution: {
+          en: "School of Mathematics and Statistics, Wuhan University",
+          zh: "武汉大学数学与统计学院"
+        }
+      }
+    ];
+
+    /* =========================================================================
+       三、论文与预印本数据区
+       ========================================================================= */
+    const PUBLICATIONS = [
+      {
+        id: "xiao2026rapid",
+        type: "journal",
+        title: "Rapid Boundary Stabilization of One-Dimensional Nonlinear Parabolic Equations",
+        authorsHtml: "<strong>Yu Xiao</strong>, Can Zhang",
+        venueHtml: "<em>SIAM Journal on Control and Optimization</em>, Vol. 64, No. 5, pp. 3967–3988, 2026.",
+        doiUrl: "https://doi.org/10.1137/25M1832625",
+        arxivUrl: "https://arxiv.org/abs/2510.03740",
+        pdfUrl: "",
+        abstract: "We investigate the rapid boundary exponential stabilization of one-dimensional nonlinear parabolic equations by combining the framework of Coron and Trélat [SIAM J. Control Optim., 43 (2004), pp. 549–569] with the frequency Lyapunov method introduced by Xiang [ESAIM Control Optim. Calc. Var., 30 (2024), 40]. We construct a boundary feedback control that achieves local rapid exponential stabilization under minimal low-frequency structural requirements. This design, when coupled with the intrinsic global dissipative dynamics of the equations, yields global stabilization results for both dissipative superlinear heat equations and viscous Burgers equations.",
+        bibtex: `@article{xiao2026rapid,
+  author  = {Xiao, Yu and Zhang, Can},
+  title   = {Rapid Boundary Stabilization of One-Dimensional Nonlinear Parabolic Equations},
+  journal = {SIAM Journal on Control and Optimization},
+  volume  = {64},
+  number  = {5},
+  pages   = {3967--3988},
+  year    = {2026},
+  doi     = {10.1137/25M1832625}
+}`
+      },
+      {
+        id: "xiao2026null",
+        type: "preprint",
+        title: "Null controllability on measurable sets for the complex cubic Ginzburg–Landau equation",
+        authorsHtml: "<strong>Yu Xiao</strong>, Can Zhang",
+        venueHtml: "arXiv:2609.29008, September 2026.",
+        doiUrl: "",
+        arxivUrl: "https://arxiv.org/abs/2609.29008",
+        pdfUrl: "https://arxiv.org/pdf/2609.29008",
+        abstract: "This paper investigates the null controllability of the complex cubic Ginzburg–Landau equation with controls supported on general space-time measurable sets. Starting from a positive-measure control set, we use a slicing argument to obtain time slices of uniformly positive spatial measure, and combine uniform spectral inequalities with the frequency-Lyapunov method to derive quantitative small-time stabilization estimates. Iterating the resulting stabilization estimates shows that the closed-loop solution reaches the zero state at the selected density point, providing a constructive approach to local null controllability on measurable control sets for nonlinear parabolic equations.",
+        bibtex: `@misc{xiao2026null,
+  author        = {Xiao, Yu and Zhang, Can},
+  title         = {Null controllability on measurable sets for the complex cubic Ginzburg--Landau equation},
+  year          = {2026},
+  eprint        = {2609.29008},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC}
+}`
+      },
+      {
+        id: "xiang2026modal",
+        type: "preprint",
+        title: "Quantitative rapid boundary stabilization via modal decomposition and its application to the Allen–Cahn equation",
+        authorsHtml: "Shengquan Xiang, <strong>Yu Xiao</strong>, Can Zhang",
+        venueHtml: "arXiv:2607.03031, July 2026.",
+        doiUrl: "",
+        arxivUrl: "https://arxiv.org/abs/2607.03031",
+        pdfUrl: "https://arxiv.org/pdf/2607.03031",
+        abstract: "We investigate quantitative rapid stabilization for the one-dimensional Allen–Cahn equation and develop a quantitative modal decomposition approach that makes explicit the dependence of the feedback laws and stabilization costs on the prescribed decay rate. We construct an explicit feedback law on the finite-dimensional unstable modes via Ackermann's formula, yielding quantitative low-frequency estimates that combine with the frequency Lyapunov method to obtain quantitative stabilization estimates. We further construct piecewise feedback laws that yield null controllability with control costs and finite-time stabilization.",
+        bibtex: `@misc{xiang2026modal,
+  author        = {Xiang, Shengquan and Xiao, Yu and Zhang, Can},
+  title         = {Quantitative rapid boundary stabilization via modal decomposition and its application to the Allen--Cahn equation},
+  year          = {2026},
+  eprint        = {2607.03031},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AP}
+}`
+      },
+      {
+        id: "xiang2026lq",
+        type: "preprint",
+        title: "Quantitative rapid stabilization for parabolic equations via the linear quadratic theory",
+        authorsHtml: "Shengquan Xiang, <strong>Yu Xiao</strong>, Can Zhang",
+        venueHtml: "arXiv:2606.09063, June 2026.",
+        doiUrl: "",
+        arxivUrl: "https://arxiv.org/abs/2606.09063",
+        pdfUrl: "https://arxiv.org/pdf/2606.09063",
+        abstract: "This paper addresses the problem of quantitative rapid stabilization via the linear quadratic (LQ) theory. Specifically, for non-self-adjoint parabolic equations, we derive quantitative rapid stabilization by selecting a tailored cost functional and combining it with a quantitative observability inequality. In addition, we apply this framework to the two-dimensional Navier–Stokes equations to establish quantitative rapid stabilization around nontrivial steady states, and extend this methodology to finite-dimensional feedback laws in self-adjoint cases.",
+        bibtex: `@misc{xiang2026lq,
+  author        = {Xiang, Shengquan and Xiao, Yu and Zhang, Can},
+  title         = {Quantitative rapid stabilization for parabolic equations via the linear quadratic theory},
+  year          = {2026},
+  eprint        = {2606.09063},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC}
+}`
+      }
+    ];
+
+    /* =========================================================================
+       四、内联 SVG 图标模板（14x14px 剪贴板、勾选与 90° 旋转右箭头）
+       ========================================================================= */
+    const SVG_CLIPBOARD = `
+      <svg class="copy-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>`;
+
+    const SVG_CHECK = `
+      <svg class="copy-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>`;
+
+    const SVG_CHEVRON_RIGHT = `
+      <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>`;
+
+    /* =========================================================================
+       五、页面渲染与交互逻辑
+       ========================================================================= */
+    let currentLang = "en";
+
+    /**
+     * 安全转义 HTML 字符串，防止 BibTeX 中的特殊字符影响页面结构
+     */
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    /**
+     * 兼容本地文件与嵌入预览环境的剪贴板复制，带 1.8 秒静默图标与文字反馈
+     */
+    function copyTextWithFeedback(text, buttonEl) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+
+        const svgEl = buttonEl.querySelector(".copy-svg");
+        const statusEl = buttonEl.querySelector(".copy-status");
+
+        buttonEl.classList.add("copied");
+        if (svgEl) {
+          svgEl.outerHTML = SVG_CHECK;
+        }
+        if (statusEl) {
+          statusEl.textContent = I18N[currentLang].copiedText;
+          statusEl.classList.add("visible");
+        }
+
+        clearTimeout(buttonEl._copyResetTimer);
+        buttonEl._copyResetTimer = setTimeout(() => {
+          buttonEl.classList.remove("copied");
+          const currentSvg = buttonEl.querySelector(".copy-svg");
+          if (currentSvg) {
+            currentSvg.outerHTML = SVG_CLIPBOARD;
+          }
+          if (statusEl) {
+            statusEl.classList.remove("visible");
+          }
+        }, 1800);
+      } catch (err) {
+        // 静默捕获剪贴板异常，不使用 alert()
+      }
+    }
+
+    /**
+     * 构建单条论文 HTML（无方括号、中点分隔、可平滑展开 Abstract 与 BibTeX）
+     */
+    function buildPublicationItem(pub, indexNum) {
+      const t = I18N[currentLang];
+      const actions = [];
+
+      if (pub.doiUrl) {
+        actions.push(
+          `<a class="pub-action-link" href="${pub.doiUrl}" target="_blank" rel="noopener noreferrer">DOI</a>`
+        );
+      }
+      if (pub.arxivUrl) {
+        actions.push(
+          `<a class="pub-action-link" href="${pub.arxivUrl}" target="_blank" rel="noopener noreferrer">arXiv</a>`
+        );
+      }
+      if (pub.pdfUrl) {
+        actions.push(
+          `<a class="pub-action-link" href="${pub.pdfUrl}" target="_blank" rel="noopener noreferrer">PDF</a>`
+        );
+      }
+      if (pub.abstract) {
+        actions.push(
+          `<button type="button" class="pub-toggle-btn" data-drawer="abs-${pub.id}" aria-expanded="false" aria-controls="abs-${pub.id}">${t.abstractLabel}${SVG_CHEVRON_RIGHT}</button>`
+        );
+      }
+      if (pub.bibtex) {
+        actions.push(
+          `<button type="button" class="pub-toggle-btn" data-drawer="bib-${pub.id}" aria-expanded="false" aria-controls="bib-${pub.id}">${t.bibtexLabel}${SVG_CHEVRON_RIGHT}</button>`
+        );
+      }
+
+      const actionsHtml = actions.join('<span class="middot" aria-hidden="true">&middot;</span>');
+
+      return `
+        <li class="pub-item">
+          <span class="pub-index">${indexNum}.</span>
+          <div class="pub-content">
+            <div class="pub-title">${pub.title}</div>
+            <div class="pub-authors">${pub.authorsHtml}</div>
+            <div class="pub-venue">${pub.venueHtml}</div>
+            <div class="pub-actions">${actionsHtml}</div>
+
+            ${pub.abstract ? `
+              <div id="abs-${pub.id}" class="drawer-collapse">
+                <div class="drawer-inner">
+                  <div class="abstract-box">${pub.abstract}</div>
+                </div>
+              </div>
+            ` : ""}
+
+            ${pub.bibtex ? `
+              <div id="bib-${pub.id}" class="drawer-collapse">
+                <div class="drawer-inner">
+                  <div class="bibtex-box">
+                    <div class="bibtex-copy-wrap">
+                      <button
+                        type="button"
+                        class="icon-copy-btn"
+                        data-copy-bib="${pub.id}"
+                        aria-label="${t.copyBibTitle}"
+                        title="${t.copyBibTitle}"
+                      >
+                        ${SVG_CLIPBOARD}
+                        <span class="copy-status" aria-live="polite"></span>
+                      </button>
+                    </div>
+                    <pre class="bibtex-pre">${escapeHtml(pub.bibtex)}</pre>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </li>
+      `;
+    }
+
+    /**
+     * 渲染研究方向、教育背景与论文列表
+     */
+    function renderDynamicSections() {
+      const t = I18N[currentLang];
+
+      // 1. 研究方向
+      document.getElementById("interestList").innerHTML = t.interests
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+
+      // 2. 教育背景
+      document.getElementById("educationList").innerHTML = EDUCATION
+        .map((edu) => `
+          <li class="edu-item">
+            <span class="edu-period">${edu.period[currentLang]}</span>
+            <div>
+              <div class="edu-degree">${edu.degree[currentLang]}</div>
+              <div class="edu-institution">${edu.institution[currentLang]}</div>
+            </div>
+          </li>
+        `)
+        .join("");
+
+      // 3. 论文与预印本
+      document.getElementById("rgNote").innerHTML = t.rgNoteHtml;
+
+      const journals = PUBLICATIONS.filter((p) => p.type === "journal");
+      const preprints = PUBLICATIONS.filter((p) => p.type === "preprint");
+
+      document.getElementById("journalList").innerHTML = journals
+        .map((pub, idx) => buildPublicationItem(pub, idx + 1))
+        .join("");
+
+      document.getElementById("preprintList").innerHTML = preprints
+        .map((pub, idx) => buildPublicationItem(pub, idx + 1))
+        .join("");
+    }
+
+    /**
+     * 切换 EN / 中文 语言
+     */
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = t.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      const emailBtn = document.getElementById("copyEmailBtn");
+      emailBtn.setAttribute("title", t.copyEmailTitle);
+      emailBtn.setAttribute("aria-label", t.copyEmailTitle);
+
+      const btnEn = document.getElementById("btnEn");
+      const btnZh = document.getElementById("btnZh");
+      btnEn.classList.toggle("active", lang === "en");
+      btnEn.setAttribute("aria-pressed", String(lang === "en"));
+      btnZh.classList.toggle("active", lang === "zh");
+      btnZh.setAttribute("aria-pressed", String(lang === "zh"));
+
+      renderDynamicSections();
+    }
+
+    /**
+     * 初始化所有交互事件
+     */
+    function initEvents() {
+      document.getElementById("btnEn").addEventListener("click", () => {
+        if (currentLang !== "en") setLanguage("en");
+      });
+      document.getElementById("btnZh").addEventListener("click", () => {
+        if (currentLang !== "zh") setLanguage("zh");
+      });
+
+      // 邮箱一键复制
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      copyEmailBtn.addEventListener("click", () => {
+        copyTextWithFeedback(copyEmailBtn.getAttribute("data-copy"), copyEmailBtn);
+      });
+
+      // 论文区域事件委托（展开/收起 Abstract 与 BibTeX、复制 BibTeX）
+      document.getElementById("publications").addEventListener("click", (event) => {
+        const toggleBtn = event.target.closest("[data-drawer]");
+        if (toggleBtn) {
+          const targetId = toggleBtn.getAttribute("data-drawer");
+          const targetDrawer = document.getElementById(targetId);
+          if (!targetDrawer) return;
+
+          const isAlreadyOpen = targetDrawer.classList.contains("open");
+          const pubContent = toggleBtn.closest(".pub-content");
+
+          pubContent.querySelectorAll(".drawer-collapse").forEach((drawer) => {
+            drawer.classList.remove("open");
+          });
+          pubContent.querySelectorAll("[data-drawer]").forEach((btn) => {
+            btn.setAttribute("aria-expanded", "false");
+          });
+
+          if (!isAlreadyOpen) {
+            targetDrawer.classList.add("open");
+            toggleBtn.setAttribute("aria-expanded", "true");
+          }
+          return;
+        }
+
+        const copyBibBtn = event.target.closest("[data-copy-bib]");
+        if (copyBibBtn) {
+          const pubId = copyBibBtn.getAttribute("data-copy-bib");
+          const pub = PUBLICATIONS.find((item) => item.id === pubId);
+          if (pub && pub.bibtex) {
+            copyTextWithFeedback(pub.bibtex, copyBibBtn);
+          }
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initEvents();
+      setLanguage("en");
+    });
+  </script>
+</body>
+</html>
