@@ -209,7 +209,7 @@
        ========================================================================= */
     .profile-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 28px;
       padding-bottom: 30px;
@@ -251,12 +251,14 @@
       font-size: 0.86rem;
     }
 
-    /* 可选个人肖像样式（取消 HTML 中对应注释即可启用） */
+    /* 个人肖像样式（适配 4:5 标准竖版学术肖像） */
     .profile-avatar {
-      width: 108px;
-      height: 128px;
+      width: 116px;
+      height: 145px;
       object-fit: cover;
+      object-position: center top;
       border: 1px solid var(--border-rule);
+      border-radius: 2px;
       flex-shrink: 0;
       display: block;
     }
@@ -555,7 +557,13 @@
 
       .profile-header {
         flex-direction: column-reverse;
+        align-items: flex-start;
         gap: 18px;
+      }
+
+      .profile-avatar {
+        width: 108px;
+        height: 135px;
       }
 
       .edu-item {
@@ -686,13 +694,7 @@
         </div>
       </div>
 
-      <!--
-        可选个人肖像照片：
-        将你的个人照片命名为 avatar.jpg 并放在与本 index.html 同一目录下，
-        随后取消下方 <img> 标签的注释即可在头部右侧展示：
-
-        <img src="avatar.jpg" alt="Yu Xiao" class="profile-avatar" />
-      -->
+      <img src="avatar.jpg" alt="Yu Xiao" class="profile-avatar" />
     </header>
 
     <!-- =====================================================================
